@@ -12,7 +12,7 @@ Jira renders everything left-to-right, which makes Hebrew/Arabic tickets awkward
 - **Lists and tables resolve as a unit** — direction is decided by the list/table content as a whole, so all bullets and cells align to the same side.
 - **Smart detection** — the first strongly-directional character decides, unless the opposite script clearly dominates (more than 2× the characters).
 - **Live while editing** — inside the Jira editor, direction follows each paragraph as you type (CSS `unicode-bidi: plaintext`, flicker-free).
-- **Per-field override** — every field gets a small button that cycles **Auto ⇄ → Right → → Left ←** when detection gets it wrong.
+- **Per-field override** — every field gets a quiet, Jira-styled segmented switch (**⇄ / → / ←**) for when detection gets it wrong. One click pins a direction for that field; clicking the pinned segment returns the field to the popup setting. Follows Jira's light/dark theme.
 
 ## Popup settings
 

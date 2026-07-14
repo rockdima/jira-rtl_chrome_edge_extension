@@ -12,13 +12,11 @@ var blockSelector = ':is(p, h1, h2, h3, h4, h5, h6, blockquote, pre, ul, ol, tab
 var parentClass = 'JiraRTLClass';
 var buttonClass = 'rtlBtn';
 
-var modes = ['auto', 'rtl', 'ltr'];
-
-var texts = {
-	'auto': "Auto &#x21c4;",
-	'rtl': "Right &#x2192;",
-	'ltr': "Left &#x2190;"
-}
+var segments = [
+	{ mode: 'auto', glyph: '⇄', label: 'Auto — direction follows the text' },
+	{ mode: 'rtl', glyph: '→', label: 'Force right-to-left' },
+	{ mode: 'ltr', glyph: '←', label: 'Force left-to-right' }
+];
 
 var settings = { enabled: true, auto: true, showButton: true };
 
@@ -94,7 +92,15 @@ function applyContainer(el) {
 	}
 
 	var btn = el.querySelector(':scope > .' + buttonClass);
-	if (btn) btn.innerHTML = texts[el.dataset.jrtlOverride || baseMode()];
+	if (btn) {
+		var effective = el.dataset.jrtlOverride || baseMode();
+		btn.classList.toggle('pinned', 'jrtlOverride' in el.dataset);
+		var segBtns = btn.querySelectorAll('button');
+		for (var j = 0; j < segBtns.length; j++) {
+			segBtns[j].setAttribute('aria-pressed',
+				String(segBtns[j].dataset.mode === effective));
+		}
+	}
 }
 
 function setupContainer(el) {
@@ -111,21 +117,36 @@ function setupContainer(el) {
 		var button = document.createElement("div");
 
 		button.className = buttonClass;
-		button.title = "Text direction (click to change)";
-		// A dir attribute on the button excludes its label from the
+		button.setAttribute("role", "radiogroup");
+		button.setAttribute("aria-label", "Text direction");
+		// A dir attribute on the control excludes its content from the
 		// parent's dir="auto" first-strong-character detection.
 		button.setAttribute("dir", "ltr");
 
-		button.addEventListener("click", function (event) {
-			event.preventDefault();
-			event.stopPropagation();
-			event.stopImmediatePropagation();
+		segments.forEach(function (seg) {
+			var b = document.createElement("button");
+			b.type = "button";
+			b.textContent = seg.glyph;
+			b.title = seg.label;
+			b.dataset.mode = seg.mode;
+			b.setAttribute("aria-pressed", "false");
 
-			var parent = this.closest('.' + parentClass);
-			var current = parent.dataset.jrtlOverride || baseMode();
-			parent.dataset.jrtlOverride = modes[(modes.indexOf(current) + 1) % modes.length];
+			b.addEventListener("click", function (event) {
+				event.preventDefault();
+				event.stopPropagation();
+				event.stopImmediatePropagation();
 
-			applyContainer(parent);
+				var parent = this.closest('.' + parentClass);
+				if (parent.dataset.jrtlOverride === seg.mode) {
+					// Unpin: back to following the popup setting.
+					delete parent.dataset.jrtlOverride;
+				} else {
+					parent.dataset.jrtlOverride = seg.mode;
+				}
+				applyContainer(parent);
+			});
+
+			button.appendChild(b);
 		});
 
 		el.prepend(button);

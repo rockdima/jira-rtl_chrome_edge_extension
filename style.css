@@ -1,19 +1,98 @@
+/* Segmented direction switch: [⇄|→|←]. Floats at the field's corner,
+   fades to 45% until the field is hovered. Active segment tinted when the
+   field follows the popup setting, solid when pinned to an override. */
 .rtlBtn {
-    color: #fff;
-    background-color: #f06464;
-    display: inline-block;
-    padding: 3px 8px;
-    line-height: initial;
+    display: inline-flex;
+    align-items: stretch;
+    float: right;
+    /* In flex/grid parents (e.g. the comment editor) float is ignored and
+       children stretch — pin the intrinsic size and hug the end edge. */
+    width: max-content;
+    flex: none;
+    align-self: flex-end;
+    justify-self: end;
+    margin: 0 0 6px 10px;
+    height: 24px;
     border-radius: 5px;
-    font-size: .8rem;
-    cursor: pointer;
-    text-align: center;
-    box-sizing: border-box;
-    width: 86px;
+    border: 1px solid rgba(9, 30, 66, 0.3);
+    background: #fff;
+    box-shadow: 0 1px 2px rgba(9, 30, 66, 0.15);
+    overflow: hidden;
+    opacity: 0.85;
+    transition: opacity 0.12s ease;
+    user-select: none;
+    line-height: initial;
 }
 
-.rtlBtn:hover {
-    background-color: #c93f3f;
+.JiraRTLClass:hover > .rtlBtn,
+.rtlBtn:hover,
+.rtlBtn:focus-within {
+    opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .rtlBtn { transition: none; }
+}
+
+.rtlBtn button {
+    all: unset;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    font: 700 13px ui-monospace, Consolas, monospace;
+    color: #44546f;
+}
+
+.rtlBtn button + button {
+    border-left: 1px solid rgba(9, 30, 66, 0.3);
+}
+
+.rtlBtn button:hover {
+    background: rgba(9, 30, 66, 0.06);
+}
+
+.rtlBtn button:focus-visible {
+    outline: 2px solid #0c66e4;
+    outline-offset: -2px;
+}
+
+.rtlBtn button[aria-pressed="true"] {
+    background: #e9f2ff;
+    color: #0c66e4;
+}
+
+.rtlBtn.pinned button[aria-pressed="true"] {
+    background: #0c66e4;
+    color: #fff;
+}
+
+/* Jira's dark theme (data-color-mode is set by Jira on <html>). */
+html[data-color-mode="dark"] .rtlBtn {
+    background: #2c333a;
+    border-color: #596773;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+html[data-color-mode="dark"] .rtlBtn button {
+    color: #b6c2cf;
+}
+html[data-color-mode="dark"] .rtlBtn button + button {
+    border-left-color: #596773;
+}
+html[data-color-mode="dark"] .rtlBtn button:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+html[data-color-mode="dark"] .rtlBtn button:focus-visible {
+    outline-color: #579dff;
+}
+html[data-color-mode="dark"] .rtlBtn button[aria-pressed="true"] {
+    background: #09326c;
+    color: #579dff;
+}
+html[data-color-mode="dark"] .rtlBtn.pinned button[aria-pressed="true"] {
+    background: #579dff;
+    color: #22272b;
 }
 
 /* Toggled by the content script when the extension is disabled
