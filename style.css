@@ -1,0 +1,32 @@
+.rtlBtn {
+    color: #fff;
+    background-color: #f06464;
+    display: inline-block;
+    padding: 3px 8px;
+    line-height: initial;
+    border-radius: 5px;
+    font-size: .8rem;
+    cursor: pointer;
+    text-align: center;
+    box-sizing: border-box;
+    width: 86px;
+}
+
+.rtlBtn:hover {
+    background-color: #c93f3f;
+}
+
+/* Toggled by the content script when the extension is disabled
+   or the "show override button" option is off. */
+html.jrtl-hide-btn .rtlBtn {
+    display: none;
+}
+
+/* Live editor (ProseMirror): direction per paragraph via CSS, because the
+   editor recreates nodes on every keystroke and would wipe dir attributes
+   (causing flicker). Inactive when a manual override sets dir on the
+   container, or when auto mode is off (no jrtl-auto class on <html>). */
+html.jrtl-auto .ak-editor-content-area.JiraRTLClass:not([dir]) :is(p, li, h1, h2, h3, h4, h5, h6, blockquote) {
+    unicode-bidi: plaintext;
+    text-align: start;
+}

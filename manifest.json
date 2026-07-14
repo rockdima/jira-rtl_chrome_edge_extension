@@ -1,0 +1,36 @@
+{
+    "update_url": "https://clients2.google.com/service/update2/crx",
+
+    "name": "JIRA RTL",
+    "description": "RTL support for Jira - detects Hebrew/Arabic text and sets direction automatically, per paragraph, with manual override.",
+    "icons": {
+      "16": "icons/16.png",
+      "48": "icons/48.png",
+      "128": "icons/128.png"
+    },
+    "version": "0.9",
+    "manifest_version": 3,
+
+    "action": {
+      "default_title": "JIRA RTL",
+      "default_icon": {
+        "16": "icons/16.png",
+        "48": "icons/48.png",
+        "128": "icons/128.png"
+      },
+      "default_popup": "popup/popup.html"
+    },
+
+    "content_scripts": [
+      {
+        "matches": ["https://*.atlassian.net/*"],
+        "js": ["onload.js"],
+        "css": ["style.css"],
+        "run_at": "document_idle"
+      }
+    ],
+
+    "permissions": [
+      "storage"
+    ]
+  }
