@@ -1,0 +1,34 @@
+JIRA RTL makes Jira readable for Hebrew and Arabic speakers. Descriptions, comments, and edit fields get the right text direction automatically — no clicking, no setup.
+
+AUTOMATIC DIRECTION, PER PARAGRAPH
+• Every paragraph, heading, and quote follows the language of its own text: Hebrew aligns right, English stays left — in the same ticket
+• Lists and tables resolve as one unit, so all bullets and cells sit on the same side
+• Smart detection: the first strong character decides, unless the other script clearly dominates the text
+• Works while you type — direction follows each paragraph live in the comment and description editor, with no flicker
+
+PIN ANY FIELD WITH ONE CLICK
+Detection got it wrong? Every field carries a quiet, Jira-styled switch: ⇄ auto · → force RTL · ← force LTR. One click pins a direction for that field; clicking the pinned segment returns it to automatic. The switch follows Jira's light and dark themes, and you can hide it entirely from the popup.
+
+SIMPLE SETTINGS, INSTANT EFFECT
+One slider: auto on, or Jira's default left-to-right. Changes apply to open Jira tabs immediately — no page reload — and sync across your Chrome profile.
+
+WORKS WHERE YOU WORK
+Runs only on *.atlassian.net — issue descriptions, comments (viewing and editing), and text fields in Jira Cloud.
+
+PRIVATE BY DESIGN
+Everything runs locally in your browser. No data is collected or transmitted — the extension makes zero network requests. The only things it saves are your three settings (auto direction, switch visibility, on/off).
+
+---
+
+JIRA RTL הופך את ג'ירה לקריאה בעברית ובערבית. תיאורים, תגובות ושדות עריכה מקבלים כיוון טקסט נכון אוטומטית — בלי קליקים ובלי הגדרות.
+
+כיוון אוטומטי לכל פסקה
+• כל פסקה מיושרת לפי השפה שלה: עברית לימין, אנגלית נשארת לשמאל — באותו כרטיס
+• רשימות וטבלאות מקבלות כיוון אחיד, כך שכל התבליטים באותו צד
+• עובד גם בזמן הקלדה — הכיוון עוקב אחרי הטקסט בעורך, בלי הבהובים
+
+לא קלע? נעצו את השדה
+על כל שדה יש מתג שקט בסגנון ג'ירה: ⇄ אוטומטי · → כפיית ימין · ← כפיית שמאל. קליק אחד נועץ כיוון לשדה; קליק נוסף מחזיר לאוטומטי.
+
+פרטיות מלאה
+הכול רץ מקומית בדפדפן. אין איסוף נתונים ואין תקשורת עם שרתים — אפס בקשות רשת.
